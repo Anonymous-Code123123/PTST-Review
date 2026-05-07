@@ -1,0 +1,11 @@
+# Python >= 3.10 recommended.
+torch>=2.1
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+PyYAML>=6.0
+matplotlib>=3.7
+adjustText>=1.0
+# scGPT-spatial backbone (frozen). Load from the upstream repository:
+#   https://github.com/.../scgpt-spatial   (anonymized; see paper §H)
+# We do not redistribute weights.

@@ -1,0 +1,76 @@
+# PtST-Visual: gated cross-attention only (no visual prefix in sequence,
+# no anchor visual prompt, no anchor mask). Cross-attention is the only
+# path through which gene tokens read visual information.
+data:
+  data_root: /path/to/pathway1767/datasets/task_specific_data_strict2f
+  expression_transform: log1p
+  fold: 0
+  gene_type: pathway
+  num_genes: 1767
+  tasks:
+  - FFPE_Visium_COAD
+  - FFPE_Visium_PRAD
+  - FFPE_Visium_SCCRCC
+  - FF_Visium_BLCA
+  - FF_Visium_COAD
+  - FF_Visium_EPM
+  - FF_Visium_IDC
+  - FF_Visium_PAAD
+  - FF_Visium_SCCRCC
+  token_root: /path/to/precomputed/virchow2_tokens
+  consolidated_root: /path/to/precomputed/virchow2_tokens_memmap_consolidated
+
+experiment:
+  seed: 0
+  name: ptst_visual_hest_pan_seed0
+  output_dir: ./runs/{name}
+
+model:
+  name: ptst_gene
+  scgpt_path: /path/to/scgpt_spatial_v1
+  dim_visual: 1280
+  dim_latent: 512
+  num_queries: 16
+  perceiver_depth: 2
+  num_heads: 8
+  head_hidden_dim: 256
+  head_dropout: 0.1
+  gene_joint_layers: 1
+  gene_joint_heads: 4
+  gene_joint_ffn_multiplier: 4.0
+  gene_joint_residual: true
+  # No anchor visual prompt, no anchor mask
+  anchor_genes: ./splits/anchor_top100_hest_pan.json
+  use_visual_prompt: false
+  use_anchor_mask: false
+  prefix_in_seq: false   # cross-attention is the *only* visual path
+  visual_prompt_init_scale: 0.02
+  # Gated cross-attention
+  flamingo_layers: [4, 7, 11]
+  flamingo_heads: 4
+  flamingo_dropout: 0.0
+  flamingo_init_gate: 0.02
+
+training:
+  accum_steps: 1
+  batch_size: 32
+  gradient_clip: 1.0
+  num_workers: 4
+  precision: bf16
+  weight_decay: 0.01
+  lr: 5e-5
+  epochs: 15
+  warmup_epochs: 1
+  loss:
+    type: huber+pearson
+    huber_delta: 1.0
+    pearson_weight: 0.5
+  early_stopping:
+    monitor: pcc
+    patience: 5
+
+eval:
+  batch_size: 128
+  bioscore:
+    enabled: true
+    gmt_path: /path/to/h.all.v2023.1.Hs.symbols.gmt

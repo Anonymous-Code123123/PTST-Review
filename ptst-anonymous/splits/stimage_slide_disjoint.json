@@ -1,0 +1,19 @@
+{
+  "_README": "Slide-disjoint STImage-1k4M split manifest (fold 0). STImage does not provide patient identifiers, so splits are slide-disjoint: each slide is assigned to exactly one of {train, val, test}.",
+  "_format_example": {
+    "train": [
+      {
+        "slide_id": "GSM5010003",
+        "cohort": "brain",
+        "n_spots": 3988,
+        "token_path": "/path/to/precomputed/virchow2_tokens/brain/GSM5010003.npy",
+        "counts_path": "/path/to/raw_counts/brain/GSM5010003.npz"
+      }
+    ],
+    "val":  [],
+    "test": []
+  },
+  "train": [],
+  "val":   [],
+  "test":  []
+}

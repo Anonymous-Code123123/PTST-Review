@@ -1,0 +1,20 @@
+{
+  "_README": "Patient-disjoint HEST (track 'strict2f', fold 0) split manifest. Replace this stub with your generated manifest. Each entry must contain at least: slide_id, cohort, n_spots, token_path, counts_path, and (where available) patient_id. Splits are patient-disjoint: a patient's slides are entirely in one of {train, val, test}.",
+  "_format_example": {
+    "train": [
+      {
+        "slide_id": "TENX98",
+        "cohort": "FFPE_Visium_COAD",
+        "patient_id": "TCGA-AA-3989",
+        "n_spots": 4992,
+        "token_path": "/path/to/precomputed/virchow2_tokens/FFPE_Visium_COAD/TENX98.npy",
+        "counts_path": "/path/to/raw_counts/FFPE_Visium_COAD/TENX98.npz"
+      }
+    ],
+    "val":  [],
+    "test": []
+  },
+  "train": [],
+  "val":   [],
+  "test":  []
+}
